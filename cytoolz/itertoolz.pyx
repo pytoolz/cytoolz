@@ -1677,6 +1677,12 @@ def diff(*seqs, **kwargs):
 
     >>> list(diff(['apples', 'bananas'], ['Apples', 'Oranges'], key=str.lower))
     [('bananas', 'Oranges')]
+
+    For each tuple, CyToolz applies ``key`` from left to right. Once it finds
+    a mismatch, it yields the tuple and skips the remaining key calls.
+
+    >>> list(diff(['1'], ['2'], ['missing'], key=int))
+    [('1', '2', 'missing')]
     """
     N = len(seqs)
     if N == 1 and isinstance(seqs[0], list):

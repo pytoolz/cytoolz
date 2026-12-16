@@ -1702,6 +1702,10 @@ cpdef object topk(Py_ssize_t k, object seq, object key=None):
 
     See also:
         heapq.nlargest
+
+    Notes:
+        ``k`` must fit in a signed C ``Py_ssize_t``. Integers outside that range
+        raise ``OverflowError``.
     """
     cdef object item, val, top
     cdef object it = iter(seq)

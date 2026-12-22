@@ -55,8 +55,9 @@ Dependencies
 ------------
 
 ``cytoolz`` supports Python 3.9+ with a common codebase.
-It is developed in Cython, but requires no dependencies other than CPython
-and a C compiler.  Like ``toolz``, it is a light weight dependency.
+It is developed in Cython and depends on ``toolz``, with no other runtime
+dependencies.  Building from source requires a C compiler and Cython.
+Like ``toolz``, it is a light weight dependency.
 
 Contributions Welcome
 ---------------------

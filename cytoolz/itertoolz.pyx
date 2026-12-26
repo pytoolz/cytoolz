@@ -526,6 +526,16 @@ cpdef object tail(Py_ssize_t n, object seq):
     See Also:
         drop
         take
+
+    In cytoolz, ``n`` must fit in a ``Py_ssize_t``. A count larger than
+    ``sys.maxsize`` raises ``OverflowError`` even for a short list. For a
+    sequence of known length, cap a large count at the sequence length:
+
+    >>> import sys
+    >>> seq = [1, 2, 3]
+    >>> n = sys.maxsize + 1
+    >>> tail(min(n, len(seq)), seq)
+    [1, 2, 3]
     """
     if PySequence_Check(seq):
         return seq[-n:]
